@@ -763,6 +763,21 @@ class TestExact(TestNameCheckVisitorBase):
                 pair(value)
 
     @assert_passes(run_in_both_module_modes=True)
+    def test_tuple_intersection(self):
+        from typing_extensions import assert_type
+
+        from pycroscope.extensions import Exact, Intersection
+
+        def check(
+            left: Intersection[Exact[tuple[int, object]], tuple[object, str]],
+            right: Intersection[tuple[object, str], Exact[tuple[int, object]]],
+            plain: Intersection[tuple[int, object], tuple[object, str]],
+        ) -> None:
+            assert_type(left, Exact[tuple[int, str]])
+            assert_type(right, Exact[tuple[int, str]])
+            assert_type(plain, tuple[int, str])
+
+    @assert_passes(run_in_both_module_modes=True)
     def test_subtyping(self):
         from typing_extensions import Never, assert_type
 
